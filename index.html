@@ -130,8 +130,8 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   <header>
     <a class="logo" href="#" data-go="0" aria-label="molde, início"><img src="logo-cat.webp" alt=""><b>molde</b></a>
     <div class="hbtns">
-      <a class="gbtn" href="https://discord.gg/ZMV9Yn3xv" target="_blank" rel="noopener" aria-label="Discord do Edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></a>
-      <button class="gbtn pricebtn" data-go="8" aria-label="Ver o preço: R$ 25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.3 11.3a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span>R$ 25</span></button>
+      <a class="gbtn" data-track="clique_discord" href="https://discord.gg/ZMV9Yn3xv" target="_blank" rel="noopener" aria-label="Discord do Edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></a>
+      <button class="gbtn pricebtn" data-track="clique_preco" data-go="8" aria-label="Ver o preço: R$ 25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.3 11.3a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span>R$ 25</span></button>
     </div>
   </header>
 
@@ -225,7 +225,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
         <p class="promo" id="promo">Preço de lançamento: <b>só até sexta (04/12)</b>. Depois vai pra R$ 37.</p>
         <div class="price"><small>R$</small>25</div>
         <ul class="list"><li>Os 2 moldes: Roteirista + Editor</li><li>Vídeos ilimitados, sem mensalidade</li><li>O mesmo método dos vídeos do Edu</li><li>Suporte comigo no Discord</li></ul>
-        <a class="cta" id="buy" href="comprar.html">Quero os 2 moldes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a class="cta" id="buy" data-track="clique_comprar" href="comprar.html">Quero os 2 moldes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
         <p class="fine">Pix na hora, sem cadastro. Manda o comprovante no Discord e recebe os arquivos lá.</p>
       </section>
 
@@ -463,5 +463,6 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="stats.js" data-page="home"></script>
 </body>
 </html>
