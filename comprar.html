@@ -33,16 +33,17 @@ p{margin:0;font-size:15px;line-height:1.5;color:#3A3D48}p b{color:#0A0A0C}
   <section class="card">
     <span class="mono">OS 2 MOLDES · ROTEIRISTA + EDITOR</span>
     <h1>Falta pouco.</h1>
-    <div class="price">R$ 25</div>
+    <div class="price" data-depois="R$ 25">R$ 17,90</div>
+    <span class="mono bf-only">BLACK FRIDAY · DE R$ 25 POR R$ 17,90 · <span class="bf-left">acaba 16/12</span></span>
     <p>Paga uma vez e faz quantos vídeos quiser. São 3 passos e leva 1 minuto.</p>
   </section>
 
   <section class="card">
     <h2><span class="num">1</span>Paga o Pix</h2>
     <button class="btn dark" id="copy" data-track="copiou_pix">Copiar código Pix</button>
-    <code id="pixkey" class="pixcode">00020126580014BR.GOV.BCB.PIX01369d95f7fb-db26-4277-b685-9f4d72800c0f520400005303986540525.005802BR5924Luis Eduardo Pinheiro de6009SAO PAULO62140510DbfoBvhKVf6304B548</code>
-    <span class="mono">No app do banco: Pix → Pix Copia e Cola → cola o código. Já vem com R$ 25. Ou escaneia o QR de outro aparelho:</span>
-    <img class="qr" src="qrcode.png" alt="QR Code Pix de R$ 25">
+    <code id="pixkey" class="pixcode" data-depois="00020126580014BR.GOV.BCB.PIX01369d95f7fb-db26-4277-b685-9f4d72800c0f520400005303986540525.005802BR5924Luis Eduardo Pinheiro de6009SAO PAULO62140510DbfoBvhKVf6304B548">00020126580014BR.GOV.BCB.PIX01369d95f7fb-db26-4277-b685-9f4d72800c0f520400005303986540517.905802BR5924Luis Eduardo Pinheiro de6009SAO PAULO62140510Hq2LKpmeHZ6304AB05</code>
+    <span class="mono">No app do banco: Pix → Pix Copia e Cola → cola o código. Já vem com <span data-depois="R$ 25">R$ 17,90</span>. Ou escaneia o QR de outro aparelho:</span>
+    <img class="qr" src="qrcode-bf.png" data-depois-src="qrcode-25.png" alt="QR Code Pix de R$ 17,90" data-depois-alt="QR Code Pix de R$ 25">
   </section>
 
   <section class="card">
@@ -73,6 +74,7 @@ p{margin:0;font-size:15px;line-height:1.5;color:#3A3D48}p b{color:#0A0A0C}
   };
 }
 </script>
+<script src="bf.js"></script>
 <script src="stats.js" data-page="comprar"></script>
 </body>
 </html>
