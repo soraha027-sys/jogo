@@ -115,6 +115,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
 #cat,#catF{position:absolute;left:calc(150*var(--u));top:calc(-392*var(--u));width:calc(740*var(--u));height:calc(460*var(--u));transform-origin:50% 88%;-webkit-tap-highlight-color:transparent}
 #cat{z-index:1;cursor:pointer;clip-path:inset(-40% -40% calc(84*var(--u)) -40%)}#catF{z-index:4;pointer-events:none}
 #cat img,#cat svg,#catF img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+#morph{position:absolute;z-index:4;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;opacity:0}
 #arrow{position:absolute;z-index:5;left:0;top:0;width:110px;height:78px;pointer-events:none;opacity:0;transform-origin:50% 50%}
 #arrow svg{width:100%;height:100%;overflow:visible;display:block}
 #bubble{position:absolute;z-index:7;left:0;top:0;pointer-events:none;white-space:nowrap;font-family:'Outfit';font-weight:700;font-size:16px;color:var(--ink);padding:10px 15px;border-radius:18px;
@@ -242,16 +243,31 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
       <img src="cat-back.webp" alt="" draggable="false">
       <svg viewBox="0 0 740 460" aria-hidden="true">
         <defs>
-          <linearGradient id="scl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E3F2"/></linearGradient>
-          <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121217"/><stop offset=".7" stop-color="#26262F"/><stop offset="1" stop-color="#3B3A48"/></linearGradient>
-          <radialGradient id="pupG" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#6E6D84"/><stop offset="1" stop-color="#3A3947"/></radialGradient>
+          <radialGradient id="scl" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#F6F5FC"/><stop offset="1" stop-color="#D3D0EA"/></radialGradient>
+          <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D0D12"/><stop offset=".72" stop-color="#1C1C25"/><stop offset="1" stop-color="#302F3D"/></linearGradient>
+          <linearGradient id="lidSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#29273F" stop-opacity=".42"/><stop offset="1" stop-color="#29273F" stop-opacity="0"/></linearGradient>
+          <radialGradient id="pupG" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#55536C"/><stop offset=".5" stop-color="#1B1B24"/><stop offset="1" stop-color="#09090D"/></radialGradient>
           <clipPath id="cL"><ellipse cx="225" cy="249" rx="55" ry="58"/></clipPath>
           <clipPath id="cR"><ellipse cx="377" cy="284" rx="63" ry="67"/></clipPath>
         </defs>
-        <ellipse cx="225" cy="249" rx="58" ry="61" fill="#141419"/>
-        <ellipse cx="377" cy="284" rx="66" ry="70" fill="#141419"/>
-        <g clip-path="url(#cL)"><ellipse id="sL" cx="225" cy="249" rx="55" ry="58" fill="url(#scl)"/><ellipse id="pL" cx="248" cy="262" rx="15" ry="21" fill="url(#pupG)"/><circle id="gL" cx="253" cy="252" r="4" fill="#fff"/><g id="lidL" transform="rotate(4 225 249)"><rect id="lL" x="160" y="180" width="130" height="50" fill="url(#lidG)"/><rect id="lLe" x="160" y="229" width="130" height="3" fill="#5D5B78"/></g></g>
-        <g clip-path="url(#cR)"><ellipse id="sR" cx="377" cy="284" rx="63" ry="67" fill="url(#scl)"/><ellipse id="pR" cx="344" cy="290" rx="15" ry="23" fill="url(#pupG)"/><circle id="gR" cx="349" cy="280" r="4" fill="#fff"/><g id="lidR" transform="rotate(9 377 284)"><rect id="lR" x="305" y="210" width="150" height="60" fill="url(#lidG)"/><rect id="lRe" x="305" y="269" width="150" height="3" fill="#5D5B78"/></g></g>
+        <ellipse cx="225" cy="249" rx="59" ry="62" fill="#0E0E13"/>
+        <ellipse cx="377" cy="284" rx="67" ry="71" fill="#0E0E13"/>
+        <g clip-path="url(#cL)">
+          <ellipse cx="225" cy="249" rx="55" ry="58" fill="url(#scl)"/>
+          <ellipse cx="225" cy="249" rx="55" ry="58" fill="none" stroke="#C9C5FF" stroke-width="7" opacity=".5"/>
+          <ellipse id="pL" cx="248" cy="262" rx="18" ry="27" fill="url(#pupG)" stroke="#5B5976" stroke-width="2.5"/>
+          <ellipse id="gL" cx="253" cy="252" rx="6.5" ry="8.5" fill="#fff" transform="rotate(-20 253 252)"/>
+          <circle id="g2L" cx="243" cy="274" r="2.6" fill="#fff" opacity=".85"/>
+          <g transform="rotate(4 225 249)"><path id="sh_L" fill="url(#lidSh)"/><path id="l_L" fill="url(#lidG)"/><path id="e_L" fill="none" stroke="#6A6787" stroke-width="2.5" stroke-linecap="round"/></g>
+        </g>
+        <g clip-path="url(#cR)">
+          <ellipse cx="377" cy="284" rx="63" ry="67" fill="url(#scl)"/>
+          <ellipse cx="377" cy="284" rx="63" ry="67" fill="none" stroke="#C9C5FF" stroke-width="7" opacity=".5"/>
+          <ellipse id="pR" cx="344" cy="290" rx="18" ry="30" fill="url(#pupG)" stroke="#5B5976" stroke-width="2.5"/>
+          <ellipse id="gR" cx="349" cy="280" rx="7" ry="9.5" fill="#fff" transform="rotate(-20 349 280)"/>
+          <circle id="g2R" cx="339" cy="304" r="2.8" fill="#fff" opacity=".85"/>
+          <g transform="rotate(9 377 284)"><path id="sh_R" fill="url(#lidSh)"/><path id="l_R" fill="url(#lidG)"/><path id="e_R" fill="none" stroke="#6A6787" stroke-width="2.5" stroke-linecap="round"/></g>
+        </g>
         <path id="hapL" d="M182 258 Q225 220 268 258" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity="0"/>
         <path id="hapR" d="M330 292 Q377 250 424 292" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity="0"/>
         <ellipse cx="276" cy="330" rx="24" ry="32" fill="#141418"/>
@@ -260,6 +276,16 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
       </svg>
     </div>
     <div id="catF" aria-hidden="true"><img src="cat-front.webp" alt="" draggable="false"></div>
+    <svg id="morph" aria-hidden="true">
+      <defs>
+        <radialGradient id="mG" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#5A596E"/><stop offset=".35" stop-color="#1D1D25"/><stop offset="1" stop-color="#050507"/></radialGradient>
+        <clipPath id="mcL"><ellipse id="mkL"/></clipPath><clipPath id="mcR"><ellipse id="mkR"/></clipPath>
+      </defs>
+      <path id="mBody" fill="url(#mG)" stroke="url(#mG)" stroke-linejoin="round"/>
+      <path id="mRim" fill="none" stroke="#C0BBF5" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+      <g clip-path="url(#mcL)"><ellipse id="msL" fill="#fff"/><ellipse id="mpL" fill="#1B1B24"/><rect id="mlL" fill="#121217"/></g>
+      <g clip-path="url(#mcR)"><ellipse id="msR" fill="#fff"/><ellipse id="mpR" fill="#1B1B24"/><rect id="mlR" fill="#121217"/></g>
+    </svg>
     <div id="arrow"><svg viewBox="0 0 200 140" aria-hidden="true">
       <defs><radialGradient id="arG" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#5A596E"/><stop offset=".35" stop-color="#1D1D25"/><stop offset="1" stop-color="#050507"/></radialGradient><linearGradient id="arR" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#C0BBF5" stop-opacity="0"/><stop offset="1" stop-color="#C0BBF5" stop-opacity=".9"/></linearGradient></defs>
       <path d="M30 50 L42 22 L56 50Z M66 50 L80 22 L92 50Z M20 50 H112 V18 L186 70 L112 122 V90 H20 Z" fill="url(#arG)" stroke="url(#arG)" stroke-width="10" stroke-linejoin="round"/>
@@ -295,6 +321,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   }
 
   /* ---------- fundo: tinta preta líquida (posições tiradas da arte) ---------- */
+  // o desfoque vem pronto dentro da imagem de cada mancha: o navegador desenha uma vez e depois só move, sem recalcular blur a cada quadro
   const BLOBS = [
     { l: 56, t: -13, w: 60, sx: 1, sy: 1.15, blur: 0, seed: 3, op: 1, dur: 28 },
     { l: -34, t: 30, w: 46, sx: 1.7, sy: .7, blur: 18, seed: 11, op: .85, dur: 30 },
@@ -306,15 +333,18 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
     { l: 28, t: 96, w: 28, sx: 1.6, sy: .7, blur: 20, seed: 47, op: .6, dur: 22 }
   ];
   function blobPath(seed) { const r = rnd(seed), pts = []; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, rr = 92 * (i % 2 ? .6 + r() * .3 : .8 + r() * .25); pts.push([100 + Math.cos(a) * rr, 100 + Math.sin(a) * rr]); } return smooth(pts); }
-  const bg = $('#bg');
+  const bg = $('#bg'), vmax = Math.max(innerWidth, innerHeight) / 100;
   BLOBS.forEach((b, i) => {
+    const W = Math.min(b.w * b.sx * vmax, b.w * b.sx * 9), H = Math.min(b.w * b.sy * vmax, b.w * b.sy * 9);
+    const pad = Math.max(8, b.blur * 3), px = pad * 200 / W, py = pad * 200 / H;
     const d = document.createElement('div'); d.className = 'blob';
-    d.style.cssText = `left:${b.l}%;top:${b.t}%;width:min(${b.w * b.sx}vmax,${b.w * b.sx * 9}px);height:min(${b.w * b.sy}vmax,${b.w * b.sy * 9}px);opacity:${b.op};${b.blur ? `filter:blur(${b.blur}px);` : ''}--dx:${(i % 2 ? -1 : 1) * 2.5}vmax;--dy:${(i % 3 - 1) * 2.5}vmax;--dr:${(i % 2 ? -1 : 1) * 20}deg;--ds:${1 + (i % 3) * .05};animation:drift ${b.dur}s ease-in-out ${-i * 3}s infinite`;
-    const p = blobPath(b.seed);
-    d.innerHTML = `<svg viewBox="0 0 200 200" preserveAspectRatio="none"><defs><radialGradient id="bg${i}" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6A6980"/><stop offset=".22" stop-color="#26262F"/><stop offset=".7" stop-color="#0A0A0D"/><stop offset="1" stop-color="#050506"/></radialGradient><linearGradient id="br${i}" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#C6C1F7" stop-opacity="0"/><stop offset="1" stop-color="#C6C1F7" stop-opacity=".7"/></linearGradient></defs><path d="${p}" fill="url(#bg${i})"/>${b.blur < 10 ? `<path d="${p}" fill="none" stroke="url(#br${i})" stroke-width="2"/><ellipse cx="66" cy="50" rx="34" ry="11" fill="#fff" opacity=".22" transform="rotate(-32 66 50)" style="filter:blur(5px)"/><ellipse cx="56" cy="58" rx="10" ry="3.6" fill="#fff" opacity=".6" transform="rotate(-32 56 58)"/>` : ''}</svg>`;
-    bg.appendChild(d);
+    d.style.cssText = `left:${b.l}%;top:${b.t}%;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px;opacity:${b.op};--dx:${(i % 2 ? -1 : 1) * 2.5}vmax;--dy:${(i % 3 - 1) * 2.5}vmax;--dr:${(i % 2 ? -1 : 1) * 20}deg;--ds:${1 + (i % 3) * .05};animation:drift ${b.dur}s ease-in-out ${-i * 3}s infinite`;
+    const p = blobPath(b.seed), bl = b.blur ? `<filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(b.blur * 200 / W).toFixed(2)} ${(b.blur * 200 / H).toFixed(2)}"/></filter>` : '';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${(-px).toFixed(2)} ${(-py).toFixed(2)} ${(200 + 2 * px).toFixed(2)} ${(200 + 2 * py).toFixed(2)}" preserveAspectRatio="none"><defs>${bl}<filter id="h" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(5 * 200 / W).toFixed(2)}"/></filter><radialGradient id="g" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6A6980"/><stop offset=".22" stop-color="#26262F"/><stop offset=".7" stop-color="#0A0A0D"/><stop offset="1" stop-color="#050506"/></radialGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset=".45" stop-color="#C6C1F7" stop-opacity="0"/><stop offset="1" stop-color="#C6C1F7" stop-opacity=".7"/></linearGradient></defs><g${b.blur ? ' filter="url(#f)"' : ''}><path d="${p}" fill="url(#g)"/>${b.blur < 10 ? `<path d="${p}" fill="none" stroke="url(#r)" stroke-width="2"/><ellipse cx="66" cy="50" rx="34" ry="11" fill="#fff" opacity=".22" transform="rotate(-32 66 50)" filter="url(#h)"/><ellipse cx="56" cy="58" rx="10" ry="3.6" fill="#fff" opacity=".6" transform="rotate(-32 56 58)"/>` : ''}</g></svg>`;
+    const im = new Image(); im.decoding = 'async'; im.alt = ''; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    im.style.cssText = `position:absolute;left:${-pad}px;top:${-pad}px;width:calc(100% + ${2 * pad}px);height:calc(100% + ${2 * pad}px)`;
+    d.appendChild(im); bg.appendChild(d);
   });
-
   /* ---------- cartão em forma orgânica ---------- */
   function cardShape() {
     const w = card.offsetWidth, h = card.offsetHeight, u = w / 880, r = 92 * u, pts = [];
@@ -371,11 +401,15 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   card.addEventListener('pointerup', (e) => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1)); });
 
   /* ---------- o gato ---------- */
-  const cat = $('#cat'), catF = $('#catF'), arrow = $('#arrow'), bubble = $('#bubble'), E = (id) => document.getElementById(id);
+  const cat = $('#cat'), catF = $('#catF'), arrow = $('#arrow'), bubble = $('#bubble'), morph = $('#morph'), E = (id) => document.getElementById(id);
+  // contorno do gato (740x460) e da seta (200x140), 96 pontos já casados: orelha com orelha, rabo vira a ponta
+  const unpack = (s) => { const a = s.split(',').map(Number), o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  const MC = unpack('294.7,41.3,273.2,49.5,254.1,63.2,236,79.4,219.8,97.5,204.7,116.1,191.3,135.4,178.9,155.1,168,175.4,156.6,194.7,135,189.6,113.7,182.9,103.5,203.2,102.7,227.6,108,250.2,115.3,272,92,274.7,89,293.7,103.3,312.6,107.5,329.8,92.1,347.9,88,370.5,96,392,115.2,392,139.2,392,160.7,392,184.5,392,205.1,392,219.3,385,239,378,263.3,378,287.3,380,310.9,382.9,334.4,386,348,392,354.1,392,371.9,392,394.8,392,417.1,392,440.8,392,461.9,392,478.6,392,500.8,392,515.3,392,525.4,388,550.2,388,575,388,599.9,388,624.7,388,649.5,388,674.3,388,686.7,370.6,693.3,348.5,695.3,324.5,692.7,300.8,684.7,279.3,671.8,259.8,653.6,244.7,632.7,235.3,608.9,232.7,585.8,236.8,565.8,248.2,549.9,266.1,542,287.7,544,311.1,552.7,332.3,548.5,355.5,534.3,374.4,514.8,387.3,497.6,379.6,506.4,365.3,526.5,354.1,533.8,334.5,514.1,322.1,514,301.2,524.7,280.8,533.6,259.7,541.3,238.1,547.3,215.7,551.4,192.6,553.3,168.6,550.7,144.9,537,126.7,513.8,122.7,489.8,124.7,467.1,129.6,445.2,136.7,423.9,145.3,403.1,154.9,382.6,165.4,372.4,149.1,365.3,127.2,356.6,106,346,85.6,333.3,66,316.5,48.5'), MA = unpack('67.2,47.6,63,50,57.4,50,54.1,46.2,51.6,41.2,49.1,36.2,46.6,31.1,44,26.1,41.6,23,39.4,28.1,37.1,33.3,34.9,38.5,32.7,43.7,30.5,48.8,25.6,50,20,50,20,55.6,20,61.3,20,66.9,20,72.5,20,78.1,20,83.8,20,89.4,25,90,30.7,90,36.3,90,41.9,90,47.6,90,53.2,90,58.8,90,64.4,90,70.1,90,75.7,90,81.3,90,87,90,92.6,90,98.2,90,103.8,90,109.5,90,112,93.1,112,98.7,112,104.4,112,110,112,115.6,112,121.3,116,119.2,120.6,116,125.2,112.7,129.8,109.5,134.4,106.2,139,103,143.6,99.8,148.2,96.5,152.8,93.3,157.4,90.1,162.1,86.8,166.7,83.6,171.3,80.4,175.9,77.1,180.5,73.9,185.1,70.6,182.3,67.4,177.7,64.2,173.1,60.9,168.5,57.7,163.9,54.5,159.3,51.2,154.7,48,150.1,44.8,145.5,41.5,140.9,38.3,136.3,35,131.6,31.8,127,28.6,122.4,25.3,117.8,22.1,113.2,18.9,112,22.1,112,27.8,112,33.4,112,39,112,44.7,111.7,50,106.1,50,100.5,50,94.8,50,90.9,47.4,88.7,42.3,86.5,37.1,84.2,31.9,82,26.7,79.8,22.4,77.3,27.5,74.7,32.5,72.2,37.5,69.7,42.6'), NP = MC.length;
   const eye = {
-    L: { cx: 225, cy: 249, rx: 55, ry: 58, p: E('pL'), g: E('gL'), l: E('lL'), le: E('lLe'), hap: E('hapL'), px: 248, py: 262, top: 180 },
-    R: { cx: 377, cy: 284, rx: 63, ry: 67, p: E('pR'), g: E('gR'), l: E('lR'), le: E('lRe'), hap: E('hapR'), px: 344, py: 290, top: 210 }
+    L: { cx: 225, cy: 249, rx: 55, ry: 58, px: 248, py: 262, prx: 18, pry: 27, top: 180, ax: 50, ay: 71, arx: 12, ary: 13, apx: 54, apy: 74 },
+    R: { cx: 377, cy: 284, rx: 63, ry: 67, px: 344, py: 290, prx: 18, pry: 30, top: 210, ax: 82, ay: 71, arx: 12, ary: 13, apx: 86, apy: 74 }
   };
+  ['L', 'R'].forEach((k) => Object.assign(eye[k], { p: E('p' + k), g: E('g' + k), g2: E('g2' + k), l: E('l_' + k), sh: E('sh_' + k), e: E('e_' + k), hap: E('hap' + k), ms: E('ms' + k), mp: E('mp' + k), ml: E('ml' + k), mk: E('mk' + k), lid: 0, ex: eye[k].px, ey: eye[k].py, ps: 1 }));
   // caretas: lid = quanto a pálpebra cobre (0 aberto, 1 fechado)
   const FACES = [
     { L: .46, R: .42, mouth: 'M265 312 Q276 306 289 309 Q291 332 279 343 Q266 338 265 312Z', tongue: 0 },
@@ -386,12 +420,22 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
     { L: .22, R: .2, mouth: 'M265 316 Q265 302 276 302 Q287 302 287 316 L286 344 Q276 356 266 344Z', tongue: 1, cross: 1 },
     { L: .62, R: .16, mouth: 'M262 336 Q278 328 292 322 Q290 334 264 342Z', tongue: 0 }
   ];
-  const C = { m: 0, sq: 0, face: 0, faceT: performance.now() + 2500, ax: 0, ay: 0, as: 100, arot: 0, init: false };
-  let ptr = null, bubT = 0, nagBubT = 0, pokes = 0, lastT = 0;
+  const C = { P: 0, sq: 0, pop: 0, face: 0, faceT: performance.now() + 2500, ax: 0, ay: 0, arot: 0, lx: 0, ly: 0 };
+  let ptr = null, bubT = 0, nagBubT = 0, pokes = 0, lastT = 0, bubW = 0, LY = null, layoutT = 0, lastTs = 0;
   window.addEventListener('pointermove', (e) => { ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
-  function say(t, ms) { bubble.textContent = t; bubble.classList.add('on'); bubT = performance.now() + ms; }
+  window.addEventListener('scroll', () => { layoutT = 0; }, { passive: true });
+  window.addEventListener('resize', () => { layoutT = 0; });
+  // só escreve no DOM quando o valor muda: SVG parado não é redesenhado
+  const setA = (el, k, v) => { if (el['_' + k] !== v) { el['_' + k] = v; el.setAttribute(k, v); } };
+  const setS = (el, k, v) => { if (el['_s' + k] !== v) { el['_s' + k] = v; el.style[k] = v; } };
+  const f1 = (n) => n.toFixed(1), clamp = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+  const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function say(t, ms) { if (bubble.textContent !== t) { bubble.textContent = t; bubW = 0; } bubble.classList.add('on'); bubT = performance.now() + ms; }
   cat.addEventListener('click', () => { C.sq = 1; pokes++; C.face = Math.floor(Math.random() * FACES.length); C.faceT = performance.now(); say(['miau.', 'ei!', 'para.', 'cócegas não.', 'sério?', 'lê o texto, vai.'][pokes % 6], 1500); });
-  const rel = (el) => { const r = el.getBoundingClientRect(), R = wrap.getBoundingClientRect(); return { x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height }; };
+  function measure(target) {
+    const R = wrap.getBoundingClientRect(), b = target && target.getBoundingClientRect();
+    LY = { R, W: wrap.offsetWidth, el: target, cat: { x: cat.offsetLeft, y: cat.offsetTop, w: cat.offsetWidth, h: cat.offsetHeight }, t: b ? { x: b.left - R.left, y: b.top - R.top, w: b.width, h: b.height } : null };
+  }
 
   function frame(now) {
     requestAnimationFrame(frame);
@@ -399,50 +443,99 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
     const last = cur === N - 1;
     if (!last && !nag && now - slideStart > delay()) { nag = true; nagBubT = 0; slides[cur].querySelector('.cta').classList.add('nag'); }
     const target = (nag && !last) ? slides[cur].querySelector('.cta') : null;
-    const cR = rel(cat);
-    // seta: sai de cima da cabeça do gato e vai pro botão
-    let tx, ty, ts = Math.max(86, Math.min(120, wrap.offsetWidth * .23)), trot = 0, tm = target ? 1 : 0;
-    if (target) {
-      const b = rel(target), bob = Math.sin(now / 140) * 7;
+    // leituras de layout primeiro, no máximo 5x por segundo
+    if (!LY || now > layoutT || LY.el !== target) { measure(target); layoutT = now + 200; }
+    if (!bubW && bubble.textContent) bubW = bubble.offsetWidth;
+    const cb = LY.cat, ts = Math.max(86, Math.min(120, LY.W * .23));
+    // ---- seta: posição alvo ao lado (ou embaixo) do botão
+    let tx = C.ax, ty = C.ay, trot = C.arot;
+    if (LY.t) {
+      const b = LY.t, bob = Math.sin(now / 140) * 7;
       if (b.x - ts * .62 > -12) { tx = b.x - ts / 2 + 14 + bob; ty = b.y + b.h / 2; trot = 0; }
       else { tx = b.x + b.w / 2; ty = b.y + b.h + ts * .42 - bob; trot = -90; }
-    } else { tx = cR.x + cR.w * .4; ty = cR.y + cR.h * .45; }
-    if (!C.init) { C.ax = tx; C.ay = ty; C.init = true; }
-    const k = 1 - Math.pow(.0006, dt); C.ax += (tx - C.ax) * k; C.ay += (ty - C.ay) * k; C.arot += (trot - C.arot) * k;
-    C.m += (tm - C.m) * (1 - Math.pow(.004, dt)); C.sq *= Math.pow(.03, dt);
-    const m = Math.max(0, Math.min(1, C.m));
-    // gato: respira, amassa quando vira seta
-    const breathe = 1 + Math.sin(t * 2.2) * .012, catOut = Math.min(1, m * 2);
-    const sY = breathe * (1 - catOut * .85) * (1 - C.sq * .12), sX = (1 + catOut * .12) * (1 + C.sq * .1);
-    cat.style.transform = `rotate(${(Math.sin(t * .9) * 1.2).toFixed(2)}deg) scale(${sX.toFixed(3)},${sY.toFixed(3)})`;
-    cat.style.opacity = (1 - Math.max(0, catOut - .6) / .4).toFixed(2);
-    catF.style.transform = cat.style.transform; catF.style.opacity = cat.style.opacity;
-    const arIn = Math.max(0, (m - .45) / .55), ease = arIn < 1 ? 1 + 2.2 * Math.pow(arIn - 1, 3) + 1.2 * Math.pow(arIn - 1, 2) : 1;
-    arrow.style.width = ts + 'px'; arrow.style.height = (ts * .7) + 'px';
-    arrow.style.opacity = Math.min(1, arIn * 3).toFixed(2);
-    arrow.style.transform = `translate(${(C.ax - ts / 2).toFixed(1)}px,${(C.ay - ts * .35).toFixed(1)}px) rotate(${C.arot.toFixed(1)}deg) scale(${Math.max(.01, ease).toFixed(3)})`;
-    // cara
+    }
+    const prevP = C.P;
+    C.P = LY.t ? Math.min(1, C.P + dt / .95) : Math.max(0, C.P - dt / .7);
+    if (prevP < 1 && C.P === 1) C.pop = 1;
+    if (C.P === 0 || prevP === 0) { C.ax = tx; C.ay = ty; C.arot = trot; }
+    else { const k = 1 - Math.pow(.0006, dt); C.ax += (tx - C.ax) * k; C.ay += (ty - C.ay) * k; C.arot += (trot - C.arot) * k; }
+    C.pop *= Math.pow(.015, dt); C.sq *= Math.pow(.03, dt);
+    const P = C.P;
+    // ---- gato: respira e amassa quando cutucado
+    const breathe = 1 + Math.sin(t * 2.2) * .012, sY = breathe * (1 - C.sq * .12), sX = 1 + C.sq * .1;
+    const tr = `rotate(${(Math.sin(t * .9) * 1.2).toFixed(2)}deg) scale(${sX.toFixed(3)},${sY.toFixed(3)})`;
+    const cop = P > 0 ? String(Math.max(0, 1 - P / .05).toFixed(2)) : '1';
+    setS(cat, 'transform', tr); setS(catF, 'transform', tr); setS(cat, 'opacity', cop); setS(catF, 'opacity', cop);
+    // ---- cara (só enquanto o gato aparece)
     if (now - C.faceT > 2400) { C.faceT = now; C.face = (C.face + 1 + Math.floor(Math.random() * 3)) % FACES.length; }
-    const f = last ? FACES[3] : FACES[C.face], blink = (now % 4300) < 140;
-    let dx = 0, dy = 0;
-    if (ptr) { const r = cat.getBoundingClientRect(), cx = r.left + r.width * .42, cy = r.top + r.height * .58, vx = ptr.x - cx, vy = ptr.y - cy, d = Math.hypot(vx, vy) || 1; dx = vx / d * 14; dy = vy / d * 10; }
+    const f = last ? FACES[3] : FACES[C.face], bp = now % 4300, blink = bp < 220 ? Math.sin(bp / 220 * Math.PI) : 0;
+    let lx = Math.sin(t * .6) * 5, ly = Math.sin(t * .43) * 3;
+    if (ptr) { const cx = LY.R.left + cb.x + cb.w * .42, cy = LY.R.top + cb.y + cb.h * .58, vx = ptr.x - cx, vy = ptr.y - cy, d = Math.hypot(vx, vy) || 1, s = Math.min(1, d / 160); lx = vx / d * 14 * s; ly = vy / d * 10 * s; }
+    const kl = 1 - Math.pow(.002, dt); C.lx += (lx - C.lx) * kl; C.ly += (ly - C.ly) * kl;
+    const kf = 1 - Math.pow(.00005, dt);
     ['L', 'R'].forEach((k2) => {
-      const e = eye[k2]; let lid = blink ? 1 : f[k2]; const ps = f.pup || 1;
-      let ex = e.px + dx + (f.dx || 0), ey = e.py + dy; if (f.cross) ex = e.px + (k2 === 'L' ? 18 : -14);
-      e.p.setAttribute('cx', ex.toFixed(1)); e.p.setAttribute('cy', ey.toFixed(1)); e.p.setAttribute('rx', (18 * ps).toFixed(1)); e.p.setAttribute('ry', ((k2 === 'L' ? 27 : 30) * ps).toFixed(1));
-      e.g.setAttribute('cx', (ex + 5).toFixed(1)); e.g.setAttribute('cy', (ey - 10).toFixed(1));
-      const span = e.ry * 2 + 20, h = 4 + span * lid; e.l.setAttribute('y', e.top); e.l.setAttribute('height', h.toFixed(1)); e.le.setAttribute('y', (e.top + h - 1.5).toFixed(1));
-      e.le.setAttribute('opacity', lid > .02 && lid < .97 ? 1 : 0);
-      e.hap.setAttribute('opacity', f.happy && !blink ? 1 : 0);
+      const e = eye[k2];
+      e.lid += ((f.happy ? 1 : f[k2]) - e.lid) * kf;
+      const lid = Math.max(e.lid, blink);
+      const tex = f.cross ? e.px + (k2 === 'L' ? 18 : -14) : e.px + C.lx + (f.dx || 0), tey = e.py + C.ly;
+      e.ex += (tex - e.ex) * kf; e.ey += (tey - e.ey) * kf; e.ps += ((f.pup || 1) - e.ps) * kf;
+      if (P > .06) return;
+      setA(e.p, 'cx', f1(e.ex)); setA(e.p, 'cy', f1(e.ey)); setA(e.p, 'rx', f1(e.prx * e.ps)); setA(e.p, 'ry', f1(e.pry * e.ps));
+      const hx = f1(e.ex + 6), hy = f1(e.ey - 11);
+      setA(e.g, 'cx', hx); setA(e.g, 'cy', hy); setA(e.g, 'transform', `rotate(-20 ${hx} ${hy})`);
+      setA(e.g2, 'cx', f1(e.ex - 6)); setA(e.g2, 'cy', f1(e.ey + 13));
+      const span = e.ry * 2 + 34, yb = e.top - 10 + span * lid, x0 = e.cx - e.rx - 16, x1 = e.cx + e.rx + 16, sag = 13 * (1 - lid * .7), cy2 = yb + sag;
+      setA(e.l, 'd', `M${x0} ${e.top - 30}H${x1}V${f1(yb)}Q${e.cx} ${f1(cy2)} ${x0} ${f1(yb)}Z`);
+      const on = lid > .03 && lid < .97;
+      setA(e.sh, 'd', on ? `M${x0} ${f1(yb)}Q${e.cx} ${f1(cy2)} ${x1} ${f1(yb)}L${x1} ${f1(yb + 20)}Q${e.cx} ${f1(cy2 + 20)} ${x0} ${f1(yb + 20)}Z` : '');
+      setA(e.e, 'd', on ? `M${x0} ${f1(yb)}Q${e.cx} ${f1(cy2)} ${x1} ${f1(yb)}` : '');
+      setA(e.hap, 'opacity', f.happy && blink < .5 ? '1' : '0');
     });
-    E('mouth').setAttribute('d', f.mouth); E('tongue').setAttribute('opacity', f.tongue ? 1 : 0);
-    // balões
+    if (P <= .06) { setA(E('mouth'), 'd', f.mouth); setA(E('tongue'), 'opacity', f.tongue ? '1' : '0'); }
+    // ---- morph em 2 fases: (A) o gato vira seta no lugar, (B) a seta pula até o botão esticando no movimento
+    const PA = .42, sc = ts / 200, rr = C.arot * Math.PI / 180, cr = Math.cos(rr), sn = Math.sin(rr);
+    const kx = cb.w / 740, ky = cb.h / 460, s0x = cb.x + 372 * kx, s0y = cb.y + 255 * ky;
+    const Ax = (u, v) => s0x + ((u - 100) * cr - (v - 70) * sn) * sc, Ay = (u, v) => s0y + ((u - 100) * sn + (v - 70) * cr) * sc;
+    const a = clamp(P / PA);
+    if (P > 0 && a < 1) {
+      const pts = new Array(NP);
+      for (let i = 0; i < NP; i++) {
+        const st = .5 + .5 * Math.sin(i / NP * Math.PI * 2 + 1.2), e = eio(clamp((a - st * .28) / .72));
+        const ax = cb.x + MC[i][0] * kx, ay = cb.y + MC[i][1] * ky, bx = Ax(MA[i][0], MA[i][1]), by = Ay(MA[i][0], MA[i][1]);
+        pts[i] = [ax + (bx - ax) * e, ay + (by - ay) * e - Math.sin(Math.PI * e) * 18];
+      }
+      const ea = eio(clamp((a - .08) / .84)), d = smooth(pts, 1 - ea * .92);
+      setA(E('mBody'), 'd', d); setA(E('mRim'), 'd', d); setA(E('mBody'), 'stroke-width', f1(10 * sc * ea));
+      ['L', 'R'].forEach((k2) => {
+        const e = eye[k2], L2 = (p, q) => p + (q - p) * ea;
+        const cx = f1(L2(cb.x + e.cx * kx, Ax(e.ax, e.ay))), cy = f1(L2(cb.y + e.cy * ky, Ay(e.ax, e.ay)) - Math.sin(Math.PI * ea) * 18);
+        const rx = f1(L2(e.rx * kx, e.arx * sc)), ry = f1(L2(e.ry * ky, e.ary * sc));
+        [e.ms, e.mk].forEach((el) => { setA(el, 'cx', cx); setA(el, 'cy', cy); setA(el, 'rx', rx); setA(el, 'ry', ry); });
+        setA(e.mp, 'cx', f1(L2(cb.x + e.ex * kx, Ax(e.apx, e.apy)))); setA(e.mp, 'cy', f1(L2(cb.y + e.ey * ky, Ay(e.apx, e.apy)) - Math.sin(Math.PI * ea) * 18));
+        setA(e.mp, 'rx', f1(L2(e.prx * e.ps * kx, 6 * sc))); setA(e.mp, 'ry', f1(L2(e.pry * e.ps * ky, 6 * sc)));
+        setA(e.ml, 'x', f1(+cx - +rx)); setA(e.ml, 'y', f1(+cy - +ry)); setA(e.ml, 'width', f1(2 * +rx)); setA(e.ml, 'height', f1(Math.max(0, 2 * +ry * e.lid * (1 - ea))));
+      });
+      setS(morph, 'opacity', a > .86 ? (1 - (a - .86) / .14).toFixed(2) : '1');
+    } else setS(morph, 'opacity', '0');
+    // ---- a seta de verdade: aparece no fim da fase A e voa em arco até o botão
+    if (ts !== lastTs) { lastTs = ts; arrow.style.width = ts + 'px'; arrow.style.height = (ts * .7) + 'px'; }
+    const q = clamp((P - PA) / (1 - PA)), eq = eio(q), dX = C.ax - s0x, dY = C.ay - s0y, lift = Math.min(130, Math.hypot(dX, dY) * .32);
+    const X = s0x + dX * eq, Y = s0y + dY * eq - Math.sin(Math.PI * eq) * lift;
+    setS(arrow, 'opacity', P === 0 ? '0' : a < .86 ? '0' : a < 1 ? ((a - .86) / .14).toFixed(2) : '1');
+    if (P > 0) {
+      const vy = dY - lift * Math.PI * Math.cos(Math.PI * eq), ang = Math.atan2(vy, dX) * 180 / Math.PI, st = Math.sin(Math.PI * q) * .32;
+      const pop = 1 + .16 * C.pop * Math.cos((1 - C.pop) * 9);
+      setS(arrow, 'transform', `translate(${f1(X - ts / 2)}px,${f1(Y - ts * .35)}px) rotate(${f1(ang)}deg) scale(${(1 + st).toFixed(3)},${(1 - st * .45).toFixed(3)}) rotate(${f1(C.arot - ang)}deg) scale(${pop.toFixed(3)})`);
+    }
+    C.bx = X; C.by = Y;
+    // ---- balões
     if (nag && !last && now - nagBubT > 2400) { nagBubT = now; const ls = ['ei.', 'terminou de ler?', 'o botão é aqui ó', 'clica, vai.', 'eu espero. mais ou menos.', 'próximo. agora.']; say(ls[Math.floor((now - slideStart) / 2400) % ls.length], 2100); }
-    if (last && now - nagBubT > 3000) { nagBubT = now; say(['é aqui.', ((document.querySelector('.pv')||{}).textContent||'R$ 17,90') + '. só.', 'confia.', 'clica, vai.'][Math.floor(now / 3000) % 4], 2500); }
-    if (now > bubT) bubble.classList.remove('on');
-    let bx, by; if (m > .5) { bx = C.ax - (Math.abs(C.arot) < 45 ? ts * .15 : 0); by = C.ay - ts * .42; } else { bx = cR.x + cR.w * .42; by = cR.y + cR.h * .1; }
-    const bw = bubble.offsetWidth || 120, W = wrap.offsetWidth; bubble.style.left = Math.max(bw / 2 - 8, Math.min(W - bw / 2 + 8, bx)).toFixed(1) + 'px'; bubble.style.top = by.toFixed(1) + 'px';
-    dots[cur].style.setProperty('--p', (last ? 100 : Math.min(100, (now - slideStart) / delay() * 100)).toFixed(1));
+    if (last && now - nagBubT > 3000) { nagBubT = now; say(['é aqui.', ((document.querySelector('.pv') || {}).textContent || 'R$ 17,90') + '. só.', 'confia.', 'clica, vai.'][Math.floor(now / 3000) % 4], 2500); }
+    if (now > bubT && bubble.classList.contains('on')) bubble.classList.remove('on');
+    let bx, by; if (P > .5) { bx = C.bx - (Math.abs(C.arot) < 45 ? ts * .15 : 0); by = C.by - ts * .42; } else { bx = cb.x + cb.w * .42; by = cb.y + cb.h * .1; }
+    const bw = bubW || 120, W = LY.W;
+    setS(bubble, 'left', Math.round(Math.max(bw / 2 - 8, Math.min(W - bw / 2 + 8, bx))) + 'px'); setS(bubble, 'top', Math.round(by) + 'px');
+    dots[cur].style.setProperty('--p', last ? '100' : String(Math.round(Math.min(100, (now - slideStart) / delay() * 100))));
   }
   /* ---------- vídeo em tela cheia ---------- */
   const lbx = $('#lbx'), lv = lbx.querySelector('video');
