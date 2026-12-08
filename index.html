@@ -93,6 +93,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
 .plan.pro ul{color:#E2E0F5}
 .badge{position:absolute;top:calc(-22*var(--u));right:calc(18*var(--u));font-size:max(10px,calc(20*var(--u)));font-weight:700;letter-spacing:.1em;color:#0B0B0F;background:#C9C5FF;padding:4px 10px;border-radius:999px;box-shadow:0 0 0 2px #fff}
 .fine{margin-top:calc(30*var(--u));font-size:max(13px,calc(26*var(--u)));color:var(--muted)}
+.linkbtn{display:block;background:none;border:0;padding:0;font:inherit;font-size:max(13px,calc(26*var(--u)));text-decoration:underline;cursor:pointer;margin-left:auto;margin-right:auto}
 .dots{position:relative;display:flex;width:fit-content;margin-left:auto;margin-right:auto;align-items:center;justify-content:center;gap:calc(52*var(--u));margin-top:calc(70*var(--u))}
  .dots::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:calc(6*var(--u));min-height:2px;margin-top:calc(-3*var(--u));background:#7F7E93;border-radius:3px;opacity:.75}
 .dot{position:relative;width:calc(28*var(--u));height:calc(28*var(--u));min-width:12px;min-height:12px;border-radius:50%;border:0;padding:0;background:#7F7E93;cursor:pointer}
@@ -228,6 +229,13 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
         <ul class="list"><li>Os 2 moldes: Roteirista + Editor</li><li>Vídeos ilimitados, sem mensalidade</li><li>O mesmo método dos vídeos do Edu</li><li>Suporte comigo no Discord</li></ul>
         <a class="cta" id="buy" data-track="clique_comprar" href="comprar.html">Quero os 2 moldes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
         <p class="fine">Pix na hora, sem cadastro. Manda o comprovante no Discord e recebe os arquivos lá.</p>
+        <button class="fine linkbtn" data-next>Já comprou? Vê como usar →</button>
+      </section>
+
+      <section class="slide" data-w="0" data-tab="0">
+        <span class="step">COMO USAR</span>
+        <div class="hd"><svg class="spk" viewBox="0 0 92 150" aria-hidden="true"><use href="#spkP"/></svg><h2>Comprou?</h2></div>
+        <div class="row"><div class="phone" data-som="1"><video src="tutorial.mp4" poster="tutorial.jpg" muted loop playsinline preload="metadata"></video></div><p class="lead">Em 20 segundos: liga <b>execução de código</b> e <b>acesso de saída à rede</b> em Recursos, manda o <b>molde roteirista</b> com o tema num chat e o <b>molde editor</b> com teu áudio em outro. <b>Toca no vídeo pra ver com som.</b></p></div>
       </section>
 
     </main>
@@ -373,7 +381,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   /* ---------- abas ---------- */
   const tabBtns = $$('#tabs button'), ind = $('#tabInd');
   function placeInd() { const on = tabBtns.find((b) => b.classList.contains('on')) || tabBtns[0]; ind.style.width = on.offsetWidth + 'px'; ind.style.transform = `translateX(${on.offsetLeft}px)`; }
-  tabBtns.forEach((b) => b.addEventListener('click', () => { const t = +b.dataset.tab; if (t === 3) { window.open('https://discord.gg/ZMV9Yn3xv', '_blank'); return; } go(t === 0 ? 0 : t === 1 ? 1 : N - 1); }));
+  tabBtns.forEach((b) => b.addEventListener('click', () => { const t = +b.dataset.tab; if (t === 3) { window.open('https://discord.gg/ZMV9Yn3xv', '_blank'); return; } go(t === 0 ? 0 : t === 1 ? 1 : slides.findIndex((x) => +x.dataset.tab === 2)); }));
 
   /* ---------- bolinhas ---------- */
   const dotsBox = $('#dots');
@@ -542,7 +550,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   const closeLb = () => { lbx.classList.remove('on'); lv.pause(); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} };
   $$('.phone').forEach((ph) => ph.addEventListener('click', (e) => {
     e.stopPropagation(); const v = ph.querySelector('video'); if (!v) return;
-    lv.src = v.currentSrc || v.src; lv.poster = v.poster; lv.currentTime = v.currentTime || 0;
+    lv.src = v.currentSrc || v.src; lv.poster = v.poster; const som = !!ph.dataset.som; lv.muted = !som; lv.currentTime = som ? 0 : (v.currentTime || 0);
     lbx.classList.add('on'); const p = lv.play(); if (p && p.catch) p.catch(() => {});
     try { if (lbx.requestFullscreen) lbx.requestFullscreen().catch(() => {}); } catch (err) {}
   }));
