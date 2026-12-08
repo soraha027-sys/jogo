@@ -109,6 +109,11 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
 #lbx button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#0B0B0F;font-size:24px;line-height:1;cursor:pointer}
 @keyframes lbIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .pricebtn{width:auto;padding:0 calc(22*var(--u));gap:calc(10*var(--u));background:linear-gradient(180deg,#2C2C35,#0B0B0F 62%);color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 10px 22px rgba(40,38,80,.25),0 0 calc(24*var(--u)) rgba(150,144,230,.5)}
+.tutbtn{width:auto;padding:0 calc(22*var(--u));gap:calc(8*var(--u));background:#fff;color:#0B0B0F;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 10px 22px rgba(40,38,80,.22);animation:tutPulse 2.4s ease-in-out infinite}
+.tutbtn svg{width:calc(30*var(--u));height:calc(30*var(--u));min-width:14px;min-height:14px}
+.tutbtn span{font-family:'Outfit';font-weight:800;font-size:max(14px,calc(30*var(--u)));letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:375px){.hbtns .gbtn[data-track="clique_discord"]{display:none}}
+@keyframes tutPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 10px 22px rgba(40,38,80,.22),0 0 0 0 rgba(150,144,230,.55)}50%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 10px 22px rgba(40,38,80,.22),0 0 0 calc(12*var(--u)) rgba(150,144,230,0)}}
 .pricebtn span{font-family:'Outfit';font-weight:800;font-size:max(14px,calc(32*var(--u)));letter-spacing:-.02em;white-space:nowrap}
 .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(12*var(--u));margin-top:calc(30*var(--u))}
 .proof span{font-weight:600;font-size:max(12px,calc(25*var(--u)));color:#3D3C50;padding:calc(10*var(--u)) calc(20*var(--u));border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 0 0 2px #fff,0 4px 12px rgba(40,38,80,.08)}
@@ -132,6 +137,7 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
   <header>
     <a class="logo" href="#" data-go="0" aria-label="molde, início"><img src="logo-cat.webp" alt=""><b>molde</b></a>
     <div class="hbtns">
+      <button class="gbtn tutbtn" data-tut data-track="clique_tutorial" aria-label="Ver o tutorial de como usar"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>Tutorial</span></button>
       <a class="gbtn" data-track="clique_discord" href="https://discord.gg/ZMV9Yn3xv" target="_blank" rel="noopener" aria-label="Discord do Edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></a>
       <button class="gbtn pricebtn" data-track="clique_preco" data-go="8" aria-label="Ver o preço: R$ 17,90" data-depois-label="Ver o preço: R$ 25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.3 11.3a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.2l1.7-7.1H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span class="pv" data-depois="R$ 25">R$ 17,90</span></button>
     </div>
@@ -552,6 +558,11 @@ h1,h2{margin:0;font-family:'Outfit',sans-serif;font-weight:800;color:var(--ink);
     e.stopPropagation(); const v = ph.querySelector('video'); if (!v) return;
     lv.src = v.currentSrc || v.src; lv.poster = v.poster; const som = !!ph.dataset.som; lv.muted = !som; lv.currentTime = som ? 0 : (v.currentTime || 0);
     lbx.classList.add('on'); const p = lv.play(); if (p && p.catch) p.catch(() => {});
+    try { if (lbx.requestFullscreen) lbx.requestFullscreen().catch(() => {}); } catch (err) {}
+  }));
+  $$('[data-tut]').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); lv.src = 'tutorial.mp4'; lv.poster = 'tutorial.jpg'; lv.muted = false; lv.currentTime = 0;
+    lbx.classList.add('on'); const p = lv.play(); if (p && p.catch) p.catch(() => { lv.muted = true; lv.play(); });
     try { if (lbx.requestFullscreen) lbx.requestFullscreen().catch(() => {}); } catch (err) {}
   }));
   lbx.addEventListener('click', closeLb);
